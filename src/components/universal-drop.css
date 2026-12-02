@@ -51,3 +51,4 @@
 .universal-drop-choice p { font-size: .82rem; }
 .tool-input-notice { font-weight: 650; margin-top: .6rem; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .universal-drop { transition: none; } }
+.universal-drop-actions kbd { padding: .15rem .35rem; border: 1px solid currentColor; border-radius: 4px; font-size: .7em; line-height: 1; }

@@ -46,13 +46,14 @@ function choices(type, isText) {
 }
 
 export function renderUniversalDrop() {
+  const pasteShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ V' : 'Ctrl V';
   return '<section class="universal-drop" id="universal-drop" aria-labelledby="universal-drop-heading">' +
     '<div class="universal-drop-main"><div class="universal-drop-symbol" aria-hidden="true">' +
     '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg></div>' +
     '<h2 id="universal-drop-heading">Universal Drop</h2>' +
     '<p>Drop a file here, or paste a file or text to find a tool.</p>' +
     '<div class="universal-drop-actions"><button class="btn btn-primary" id="universal-choose" type="button">Choose file</button>' +
-    '<button class="btn btn-secondary" id="universal-paste" type="button" aria-keyshortcuts="Control+V Meta+V">Paste</button>' +
+    '<button class="btn btn-secondary" id="universal-paste" type="button" aria-keyshortcuts="Control+V Meta+V">Paste <kbd aria-hidden="true">' + pasteShortcut + '</kbd></button>' +
     '<input id="universal-file" type="file" hidden></div>' +
     '<p class="universal-drop-state" id="universal-state" role="status" aria-live="polite" aria-atomic="true">No file or text selected.</p></div>' +
     '<div class="universal-drop-matches" aria-label="Matching tools" hidden></div></section>';

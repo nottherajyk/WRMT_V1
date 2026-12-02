@@ -2,6 +2,7 @@
 import { inject } from '@vercel/analytics';
 import { router, navigateTo } from './router.js';
 import { renderNavbar } from './components/navbar.js';
+import { renderToolSidebar } from './components/tool-sidebar.js';
 import { renderFooter } from './components/footer.js';
 import { renderToastContainer, showToast } from './components/toast.js';
 import { categories, tools } from './tools-data.js';
@@ -46,7 +47,7 @@ function render() {
   disposeDrop();
   document.body.style.overflow = '';
   const page = router();
-  app.innerHTML = renderNavbar() + page + renderFooter() + renderToastContainer();
+  app.innerHTML = renderNavbar() + renderToolSidebar() + '<div class="site-content">' + page + renderFooter() + '</div>' + renderToastContainer();
   bindNavbar();
   const toolId = app.querySelector('[data-v2-tool]')?.dataset.v2Tool;
   disposeTool = bindV2Tool(tools.find(tool => tool.id === toolId));
@@ -474,5 +475,3 @@ document.addEventListener('click', (e) => {
     }, 250);
   }
 }, { capture: true });
-
-

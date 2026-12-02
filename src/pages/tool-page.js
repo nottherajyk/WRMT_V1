@@ -32,7 +32,7 @@ export function renderToolPage(toolId) {
   else if (tool.category === 'text') toolContent = textToolHandler(tool);
 
   return `
-    <div class="tool-page">
+    <main class="tool-page">
       <div class="tool-page-header">
         <nav class="breadcrumb" aria-label="Breadcrumb navigation">
           <a class="breadcrumb-item" href="#/">Home</a>
@@ -46,6 +46,6 @@ export function renderToolPage(toolId) {
       </div>
       ${privacy ? '<p class="v2-legacy-privacy">' + privacy + ' <a href="#/privacy">Privacy details</a></p>' : ''}
       ${toolContent}
-    </div>
+    </main>
   `;
 }

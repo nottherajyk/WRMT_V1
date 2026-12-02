@@ -37,7 +37,7 @@ The homepage offers ZIP inspection and hashing, plus Base64, file inspection, or
 
 ## Navigation and layout
 
-The homepage exposes all 12 categories under Universal Drop. Category pages have a scoped filter and preserve the existing PDF workflow filters. Global search ranks exact names and slugs first, accepts terms in any order, and supports keyboard navigation and focus restoration. The header switches to its compact menu at narrower widths. V2 input fields and results have solid surfaces in both themes.
+The homepage exposes all 12 categories under Universal Drop. Category pages have a scoped filter and preserve the existing PDF workflow filters. Global search ranks exact names and slugs first, accepts terms in any order, and supports keyboard navigation and focus restoration. Desktop pages share a categorized navigation rail beside the content. The header holds search and theme controls, and smaller screens use the compact category menu. V2 input fields and results have solid surfaces in both themes.
 
 ## Compatibility
 
