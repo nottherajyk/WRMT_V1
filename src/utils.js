@@ -1,3 +1,6 @@
+export const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
+
 export function formatBytes(bytes) {
   if (bytes === 0) return '0 B';
   const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'];
@@ -6,6 +9,7 @@ export function formatBytes(bytes) {
 }
 
 function showDownloadConfirmationModal(filename, sizeText, onConfirm) {
+  const safeName = escapeHtml(filename);
   let overlay = document.querySelector('.download-modal-overlay');
   if (!overlay) {
     overlay = document.createElement('div');
@@ -26,7 +30,7 @@ function showDownloadConfirmationModal(filename, sizeText, onConfirm) {
         <div class="download-modal-details-table">
           <div class="download-modal-row">
             <span class="download-modal-label">File Name:</span>
-            <span class="download-modal-value download-modal-filename" title="${filename}">${filename}</span>
+            <span class="download-modal-value download-modal-filename" title="${safeName}">${safeName}</span>
           </div>
           <div class="download-modal-row">
             <span class="download-modal-label">File Size:</span>
@@ -127,10 +131,19 @@ function readFile(file, method) {
 
 export const readFileAsDataURL    = f => readFile(f, 'readAsDataURL');
 export const readFileAsArrayBuffer = f => readFile(f, 'readAsArrayBuffer');
-export const readFileAsText        = f => readFile(f, 'readAsText');
+export function decodeFileText(bytes, options = {}) {
+  const encoding = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le'
+    : bytes[0] === 0xfe && bytes[1] === 0xff ? 'utf-16be' : 'utf-8';
+  const { fatal = false, stream = false } = options;
+  return new TextDecoder(encoding, { fatal }).decode(bytes, { stream });
+}
+
+export async function readFileAsText(file) {
+  return decodeFileText(new Uint8Array(await file.arrayBuffer()));
+}
 
 export function copyToClipboard(text) {
-  navigator.clipboard.writeText(text);
+  return navigator.clipboard.writeText(text);
 }
 
 export function renderDropZone(id, accept, label = 'Drop your file here or click to browse', multiple = false) {

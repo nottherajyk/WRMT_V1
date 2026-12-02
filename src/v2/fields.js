@@ -1,0 +1,14 @@
+export const field = (name, label, type, attrs = {}) => ({ name, label, type, ...attrs });
+export const input = (name, label, value = '') => field(name, label, 'text', { value });
+export const area = (name, label, value = '', required = true) => field(name, label, 'textarea', { value, required });
+export const number = (name, label, value, min, max, step = 'any') => field(name, label, 'number', { value, min, max, step, required: true });
+export const select = (name, label, options) => field(name, label, 'select', { options });
+export const files = (label, accept = '', multiple = false) => field('files', label, 'file', { accept, multiple, required: true });
+export const basicText = (label = 'Text') => area('text', label);
+export const option = (options, label = 'Mode') => select('mode', label, options);
+export const outputFile = (name, content, type = 'text/plain') => ({ name, blob: new Blob([content], { type }) });
+export const check = (condition, message) => { if (!condition) throw new Error(message); };
+export const format = value => new Intl.NumberFormat('en', { maximumSignificantDigits: 12 }).format(value);
+export { escapeHtml } from '../utils.js';
+export const stem = name => name.replace(/\.[^.]+$/, '');
+export const tool = (description, fields, run) => ({ description, fields, run });

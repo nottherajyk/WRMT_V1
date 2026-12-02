@@ -2,7 +2,7 @@ import { PDFDocument, PDFRawStream, PDFName, degrees, rgb, StandardFonts } from 
 import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
-import { formatBytes, downloadBlob, downloadDataURL, readFileAsArrayBuffer, readFileAsText, copyToClipboard, renderDropZone, renderMultiDropZone } from '../utils.js';
+import { escapeHtml, formatBytes, downloadBlob, downloadDataURL, readFileAsArrayBuffer, readFileAsText, copyToClipboard, renderDropZone, renderMultiDropZone } from '../utils.js';
 import { showToast } from '../components/toast.js';
 
 export function pdfToolHandler(tool) {
@@ -1178,7 +1178,7 @@ function setupPdfTool(toolId) {
       <div class="file-info">
         <div class="file-info-icon">📄</div>
         <div class="file-info-details">
-          <div class="file-info-name">${f.name}</div>
+          <div class="file-info-name">${escapeHtml(f.name)}</div>
           <div class="file-info-size">${formatBytes(f.size)}</div>
         </div>
         <button class="file-info-remove" type="button" aria-label="Remove File">&times;</button>
@@ -1195,7 +1195,7 @@ function setupPdfTool(toolId) {
           <div class="file-info" style="margin-bottom:.5rem">
             <div class="file-info-icon">📄</div>
             <div class="file-info-details">
-              <div class="file-info-name">${i + 1}. ${f.name}</div>
+              <div class="file-info-name">${i + 1}. ${escapeHtml(f.name)}</div>
               <div class="file-info-size">${formatBytes(f.size)}</div>
             </div>
           </div>`).join('');
@@ -1630,9 +1630,13 @@ function setupPdfTool(toolId) {
         const file = currentFiles[0];
         let rows = [];
 
-        if (file.name.endsWith('.csv') || file.name.endsWith('.tsv')) {
+        const mime = file.type.toLowerCase();
+        const name = file.name.toLowerCase();
+        const isTsv = mime === 'text/tab-separated-values' || (mime !== 'text/csv' && name.endsWith('.tsv'));
+        const isCsv = mime === 'text/csv' || name.endsWith('.csv');
+        if (isTsv || isCsv) {
           const text = await readFileAsText(file);
-          const delim = file.name.endsWith('.tsv') ? '\t' : ',';
+          const delim = isTsv ? '\t' : ',';
           rows = text.split('\n').map(l => l.split(delim).map(c => c.replace(/^"|"$/g, '').trim())).filter(r => r.some(Boolean));
         } else {
           const buffer = await readFileAsArrayBuffer(file);
@@ -2771,12 +2775,12 @@ function setupPdfTool(toolId) {
 
     bindDropZone('pdfCompareA', (files) => {
       fileA = files[0];
-      document.getElementById('fileInfoA').innerHTML = `<span style="font-weight:700; font-size:0.85rem;">📄 ${fileA.name}</span>`;
+      document.getElementById('fileInfoA').innerHTML = `<span style="font-weight:700; font-size:0.85rem;">📄 ${escapeHtml(fileA.name)}</span>`;
       checkReady();
     });
     bindDropZone('pdfCompareB', (files) => {
       fileB = files[0];
-      document.getElementById('fileInfoB').innerHTML = `<span style="font-weight:700; font-size:0.85rem;">📄 ${fileB.name}</span>`;
+      document.getElementById('fileInfoB').innerHTML = `<span style="font-weight:700; font-size:0.85rem;">📄 ${escapeHtml(fileB.name)}</span>`;
       checkReady();
     });
 

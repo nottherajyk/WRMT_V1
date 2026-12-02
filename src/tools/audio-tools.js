@@ -53,7 +53,7 @@ function floatTo16BitPCM(floatSamples, gain = 1.0) {
 /**
  * Converts AudioBuffer to a valid 16-bit PCM WAV Blob.
  */
-function audioBufferToWav(audioBuffer, startSec = 0, endSec = null, gain = 1.0) {
+export function audioBufferToWav(audioBuffer, startSec = 0, endSec = null, gain = 1.0) {
   const numChannels = audioBuffer.numberOfChannels;
   const sampleRate = audioBuffer.sampleRate;
   const startSample = Math.max(0, Math.floor(startSec * sampleRate));
@@ -116,7 +116,7 @@ function writeString(view, offset, string) {
 /**
  * Encodes an AudioBuffer into MP3 using @breezystack/lamejs.
  */
-async function encodeAudioBufferToMp3(audioBuffer, options = {}, onProgress = () => {}) {
+export async function encodeAudioBufferToMp3(audioBuffer, options = {}, onProgress = () => {}) {
   const {
     bitrate = 192,
     channels = 2,

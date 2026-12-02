@@ -1,0 +1,53 @@
+.universal-drop {
+  max-width: 760px;
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  width: 100%;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  border: 2px dashed currentColor;
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 75%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  text-align: center;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+.universal-drop.is-dragging {
+  border-color: var(--primary, #7652a4);
+  background: color-mix(in srgb, var(--primary, #7652a4) 17%, var(--bg-surface, Canvas));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary, #7652a4) 28%, transparent);
+}
+.universal-drop :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.universal-drop-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  margin-bottom: .5rem;
+}
+.universal-drop h2 { margin: .1rem 0 .35rem; font: 750 clamp(1.65rem, 4vw, 2.35rem)/1.1 Fredoka, sans-serif; }
+.hero:has(.universal-drop) { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.hero:has(.universal-drop)::before, .hero:has(.universal-drop)::after { pointer-events: none; }
+.hero #heroTitle:has(+ .universal-drop) { margin-bottom: clamp(1rem, 3vw, 1.75rem); }
+.universal-drop-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1rem 0;
+}
+.universal-drop-state { margin: .75rem 0 0; overflow-wrap: anywhere; }
+.universal-drop[data-state="ready"] .universal-drop-state,
+.universal-drop[data-state="error"] .universal-drop-state,
+.universal-drop[data-state="unsupported"] .universal-drop-state { font-weight: 650; }
+.universal-drop-matches:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .75rem;
+  margin-top: 1.2rem;
+}
+.universal-drop-choice { display: grid; align-content: start; gap: .4rem; padding: .65rem; border-radius: 12px; background: var(--bg-surface); }
+.universal-drop-choice .btn { justify-content: center; min-width: 0; white-space: normal; }
+.universal-drop-choice p { font-size: .82rem; }
+.tool-input-notice { font-weight: 650; margin-top: .6rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .universal-drop { transition: none; } }

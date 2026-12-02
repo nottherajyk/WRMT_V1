@@ -358,14 +358,15 @@ mark {
 }
 
 .header-container {
-  max-width: 1320px;
+  max-width: 1440px;
+  width: 100%;
   height: 100%;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(.65rem, 1.15vw, 1.5rem);
 }
 
 /* Brand Logo */
@@ -375,11 +376,13 @@ mark {
   gap: 0.75rem;
   cursor: pointer;
   user-select: none;
+  min-width: 0;
 }
 
 .header-navbar .logo-icon {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   background: var(--accent);
   border: 3px solid var(--border);
   border-radius: 50%;
@@ -395,8 +398,12 @@ mark {
 
 .header-navbar .logo-text {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.75rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.75rem);
   font-weight: 900;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-transform: uppercase;
   color: var(--text-primary);
   letter-spacing: 0.5px;
@@ -412,14 +419,17 @@ mark {
 .header-navbar .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: clamp(.35rem, .6vw, .6rem);
+  flex-shrink: 0;
 }
 
 .header-navbar .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 8px clamp(10px, 1vw, 16px);
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 3px solid var(--border);
   border-radius: var(--radius-full);
   background: var(--bg-surface);
@@ -431,6 +441,8 @@ mark {
   transition: all 0.15s ease;
   cursor: pointer;
 }
+
+.header-navbar .nav-link svg, .header-actions button svg { flex-shrink: 0; }
 
 .header-navbar .nav-link span {
   display: inline-block !important;
@@ -453,6 +465,7 @@ mark {
 /* Header Action Buttons (Search & Dark Mode) */
 .header-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.75rem;
 }
@@ -522,8 +535,14 @@ mark {
   cursor: pointer;
 }
 
-/* Mobile Responsive Header Adjustments */
-@media (max-width: 992px) {
+@media (min-width: 1241px) and (max-width: 1370px) {
+  .header-actions { gap: .4rem; }
+  .nav-search-btn, .header-theme-btn { padding-inline: .65rem; }
+  .header-navbar .logo { gap: .45rem; }
+}
+
+/* Compact header before navigation runs out of space. */
+@media (max-width: 1240px) {
   .header-container {
     padding: 0 0.85rem !important;
     gap: 0.5rem !important;
@@ -590,6 +609,8 @@ mark {
     padding: 1.25rem;
     gap: 0.75rem;
     z-index: 9999;
+    max-height: calc(100dvh - 94px);
+    overflow-y: auto;
   }
 
   .header-navbar .nav-links.open {

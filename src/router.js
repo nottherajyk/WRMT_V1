@@ -1,4 +1,6 @@
 // ===== ROUTER =====
+import { categories } from './tools-data.js';
+import { renderPrivacy } from './pages/privacy.js';
 import { renderHome } from './pages/home.js';
 import { renderToolPage } from './pages/tool-page.js';
 
@@ -13,7 +15,8 @@ export function navigateTo(path) {
 
 export function router() {
   const route = getRoute();
-  if (route === '/' || route === '' || ['/image', '/pdf', '/audio', '/social', '/text'].includes(route)) {
+  if (route === '/privacy') return renderPrivacy();
+  if (route === '/' || route === '' || categories.some(category => route === '/' + category.id)) {
     return renderHome();
   }
   if (route.startsWith('/tool/')) {
