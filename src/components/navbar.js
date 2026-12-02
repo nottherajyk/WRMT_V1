@@ -73,7 +73,7 @@ export function renderNavbar() {
     </div>
   </header>
 
-  <div class="search-overlay" id="searchOverlay" inert>
+  <div class="search-overlay" id="searchOverlay" inert aria-hidden="true">
     <div class="search-modal" id="searchDialog" role="dialog" aria-modal="true" aria-label="Tool search">
       <div class="search-input-row">
         <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>

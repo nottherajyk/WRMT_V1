@@ -809,6 +809,8 @@ mark {
   padding: 1rem;
 }
 
+.search-overlay:not(.open) { visibility: hidden; }
+
 .search-overlay.open {
   opacity: 1;
   pointer-events: auto;

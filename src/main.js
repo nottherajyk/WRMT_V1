@@ -209,6 +209,7 @@ function bindSearch() {
     returnFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
     overlay.inert = false;
+    overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.add('open');
     trigger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
@@ -224,6 +225,7 @@ function bindSearch() {
     input.value = '';
     renderSearchResults('');
     if (restoreFocus) (returnFocus?.isConnected && returnFocus !== document.body ? returnFocus : trigger).focus();
+    overlay.setAttribute('aria-hidden', 'true');
   }
 
   function openResult(link) {
