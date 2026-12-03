@@ -1,5 +1,4 @@
 import { renderV2Tool, bindV2Tool } from '../v2/tool-ui.js';
-import './v2-tool-page.css';
 import { categories, tools } from '../tools-data.js';
 import { imageToolHandler } from '../tools/image-tools.js';
 import { pdfToolHandler } from '../tools/pdf-tools.js';
