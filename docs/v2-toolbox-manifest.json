@@ -1,0 +1,1518 @@
+{
+  "version": "2.0.0",
+  "tools": [
+    {
+      "slug": "add-caption",
+      "category": "images",
+      "route": "#/tool/add-caption",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/add-caption/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "add-text-to-image",
+      "category": "images",
+      "route": "#/tool/add-text-to-image",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/add-text-to-image/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "app-icon-generator",
+      "category": "images",
+      "route": "#/tool/app-icon-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/app-icon-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "avif-to-jpg",
+      "category": "images",
+      "route": "#/tool/avif-to-jpg",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/avif-to-jpg/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "avif-to-png",
+      "category": "images",
+      "route": "#/tool/avif-to-png",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/avif-to-png/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "background-generator",
+      "category": "images",
+      "route": "#/tool/background-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/background-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "batch-compress",
+      "category": "images",
+      "route": "#/tool/batch-compress",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-compress/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "batch-convert",
+      "category": "images",
+      "route": "#/tool/batch-convert",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-convert/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "batch-crop",
+      "category": "images",
+      "route": "#/tool/batch-crop",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-crop/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "batch-images",
+      "category": "images",
+      "route": "#/tool/batch-images",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-images/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "batch-resize",
+      "category": "images",
+      "route": "#/tool/batch-resize",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-resize/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "batch-rotate",
+      "category": "images",
+      "route": "#/tool/batch-rotate",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-rotate/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "blur-image",
+      "category": "images",
+      "route": "#/tool/blur-image",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/blur-image/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "bmp-to-png",
+      "category": "images",
+      "route": "#/tool/bmp-to-png",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bmp-to-png/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "browser-mockup",
+      "category": "images",
+      "route": "#/tool/browser-mockup",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/browser-mockup/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "circle-crop",
+      "category": "images",
+      "route": "#/tool/circle-crop",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/circle-crop/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "color-blindness-simulator",
+      "category": "images",
+      "route": "#/tool/color-blindness-simulator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/color-blindness-simulator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "color-extractor",
+      "category": "images",
+      "route": "#/tool/color-extractor",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/color-extractor/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "colorize-image",
+      "category": "images",
+      "route": "#/tool/colorize-image",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/colorize-image/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "contact-sheet",
+      "category": "images",
+      "route": "#/tool/contact-sheet",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/contact-sheet/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "css-pattern-generator",
+      "category": "images",
+      "route": "#/tool/css-pattern-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-pattern-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "duotone-generator",
+      "category": "images",
+      "route": "#/tool/duotone-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/duotone-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "edge-detection",
+      "category": "images",
+      "route": "#/tool/edge-detection",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/edge-detection/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "emboss-image",
+      "category": "images",
+      "route": "#/tool/emboss-image",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/emboss-image/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "favicon-generator",
+      "category": "images",
+      "route": "#/tool/favicon-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/favicon-generator/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "film-grain",
+      "category": "images",
+      "route": "#/tool/film-grain",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/film-grain/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gamma-correction",
+      "category": "images",
+      "route": "#/tool/gamma-correction",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gamma-correction/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gif-frames",
+      "category": "images",
+      "route": "#/tool/gif-frames",
+      "implementation": "src/v2/gif.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gif-frames/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "gif-maker",
+      "category": "images",
+      "route": "#/tool/gif-maker",
+      "implementation": "src/v2/gif.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gif-maker/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "gif-to-png",
+      "category": "images",
+      "route": "#/tool/gif-to-png",
+      "implementation": "src/v2/gif.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gif-to-png/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "green-screen-remover",
+      "category": "images",
+      "route": "#/tool/green-screen-remover",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/green-screen-remover/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "halftone-generator",
+      "category": "images",
+      "route": "#/tool/halftone-generator",
+      "implementation": "src/v2/images.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/halftone-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "add-days",
+      "category": "utilities",
+      "route": "#/tool/add-days",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/add-days/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "age-calculator",
+      "category": "utilities",
+      "route": "#/tool/age-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/age-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "amount-in-words",
+      "category": "utilities",
+      "route": "#/tool/amount-in-words",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/amount-in-words/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "area-converter",
+      "category": "utilities",
+      "route": "#/tool/area-converter",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/area-converter/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "average-calculator",
+      "category": "utilities",
+      "route": "#/tool/average-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/average-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "barcode-generator",
+      "category": "utilities",
+      "route": "#/tool/barcode-generator",
+      "implementation": "src/v2/barcodes.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/barcode-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "bmi-calculator",
+      "category": "utilities",
+      "route": "#/tool/bmi-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bmi-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "bytes-converter",
+      "category": "utilities",
+      "route": "#/tool/bytes-converter",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bytes-converter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "cagr-calculator",
+      "category": "utilities",
+      "route": "#/tool/cagr-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cagr-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "calorie-calculator",
+      "category": "utilities",
+      "route": "#/tool/calorie-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/calorie-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "compound-interest",
+      "category": "utilities",
+      "route": "#/tool/compound-interest",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/compound-interest/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "countdown-timer",
+      "category": "utilities",
+      "route": "#/tool/countdown-timer",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/countdown-timer/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "date-difference",
+      "category": "utilities",
+      "route": "#/tool/date-difference",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/date-difference/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "dice-roller",
+      "category": "utilities",
+      "route": "#/tool/dice-roller",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/dice-roller/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "discount-calculator",
+      "category": "utilities",
+      "route": "#/tool/discount-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/discount-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "duration-calculator",
+      "category": "utilities",
+      "route": "#/tool/duration-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/duration-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "ean-barcode",
+      "category": "utilities",
+      "route": "#/tool/ean-barcode",
+      "implementation": "src/v2/barcodes.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/ean-barcode/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "electricity-cost-calculator",
+      "category": "utilities",
+      "route": "#/tool/electricity-cost-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/electricity-cost-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "emi-calculator",
+      "category": "utilities",
+      "route": "#/tool/emi-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/emi-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "exponent-calculator",
+      "category": "utilities",
+      "route": "#/tool/exponent-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/exponent-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "factorial-calculator",
+      "category": "utilities",
+      "route": "#/tool/factorial-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/factorial-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "fraction-calculator",
+      "category": "utilities",
+      "route": "#/tool/fraction-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/fraction-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "freelance-rate-calculator",
+      "category": "utilities",
+      "route": "#/tool/freelance-rate-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/freelance-rate-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "fuel-cost-calculator",
+      "category": "utilities",
+      "route": "#/tool/fuel-cost-calculator",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/fuel-cost-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gcd-lcm",
+      "category": "utilities",
+      "route": "#/tool/gcd-lcm",
+      "implementation": "src/v2/utilities.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gcd-lcm/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "ascii-table",
+      "category": "developer",
+      "route": "#/tool/ascii-table",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/ascii-table/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "axios-generator",
+      "category": "developer",
+      "route": "#/tool/axios-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/axios-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "base32-encoder",
+      "category": "developer",
+      "route": "#/tool/base32-encoder",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/base32-encoder/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "base64",
+      "category": "developer",
+      "route": "#/tool/base64",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/base64/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "browser-info",
+      "category": "developer",
+      "route": "#/tool/browser-info",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/browser-info/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "camel-case",
+      "category": "developer",
+      "route": "#/tool/camel-case",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/camel-case/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "chmod-calculator",
+      "category": "developer",
+      "route": "#/tool/chmod-calculator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/chmod-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "cidr-splitter",
+      "category": "developer",
+      "route": "#/tool/cidr-splitter",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cidr-splitter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "clamp-generator",
+      "category": "developer",
+      "route": "#/tool/clamp-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/clamp-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "code-point-converter",
+      "category": "developer",
+      "route": "#/tool/code-point-converter",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/code-point-converter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "code-to-image",
+      "category": "developer",
+      "route": "#/tool/code-to-image",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/code-to-image/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "color-tools",
+      "category": "developer",
+      "route": "#/tool/color-tools",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/color-tools/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "constant-case",
+      "category": "developer",
+      "route": "#/tool/constant-case",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/constant-case/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "contrast-checker",
+      "category": "developer",
+      "route": "#/tool/contrast-checker",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/contrast-checker/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "conventional-commit",
+      "category": "developer",
+      "route": "#/tool/conventional-commit",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/conventional-commit/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "cron-helper",
+      "category": "developer",
+      "route": "#/tool/cron-helper",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cron-helper/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-formatter",
+      "category": "developer",
+      "route": "#/tool/css-formatter",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-formatter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-minifier",
+      "category": "developer",
+      "route": "#/tool/css-minifier",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-minifier/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-playground",
+      "category": "developer",
+      "route": "#/tool/css-playground",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-playground/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "curl-converter",
+      "category": "developer",
+      "route": "#/tool/curl-converter",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/curl-converter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "curl-generator",
+      "category": "developer",
+      "route": "#/tool/curl-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/curl-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "diff-checker",
+      "category": "developer",
+      "route": "#/tool/diff-checker",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/diff-checker/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "dot-case",
+      "category": "developer",
+      "route": "#/tool/dot-case",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/dot-case/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "fetch-generator",
+      "category": "developer",
+      "route": "#/tool/fetch-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/fetch-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "file-hash",
+      "category": "developer",
+      "route": "#/tool/file-hash",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/file-hash/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "git-branch-name",
+      "category": "developer",
+      "route": "#/tool/git-branch-name",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/git-branch-name/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "git-commands",
+      "category": "developer",
+      "route": "#/tool/git-commands",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/git-commands/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "github-url-parser",
+      "category": "developer",
+      "route": "#/tool/github-url-parser",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/github-url-parser/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gitignore-generator",
+      "category": "developer",
+      "route": "#/tool/gitignore-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gitignore-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "golden-ratio",
+      "category": "developer",
+      "route": "#/tool/golden-ratio",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/golden-ratio/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "grid-calculator",
+      "category": "developer",
+      "route": "#/tool/grid-calculator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/grid-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "hash-generator",
+      "category": "developer",
+      "route": "#/tool/hash-generator",
+      "implementation": "src/v2/developer.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/hash-generator/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "aspect-ratio",
+      "category": "design",
+      "route": "#/tool/aspect-ratio",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/aspect-ratio/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "border-radius",
+      "category": "design",
+      "route": "#/tool/border-radius",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/border-radius/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "css-blob-generator",
+      "category": "design",
+      "route": "#/tool/css-blob-generator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-blob-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-button-generator",
+      "category": "design",
+      "route": "#/tool/css-button-generator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-button-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-noise-generator",
+      "category": "design",
+      "route": "#/tool/css-noise-generator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-noise-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "css-shadow",
+      "category": "design",
+      "route": "#/tool/css-shadow",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/css-shadow/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "dpi-calculator",
+      "category": "design",
+      "route": "#/tool/dpi-calculator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/dpi-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "font-inspector",
+      "category": "design",
+      "route": "#/tool/font-inspector",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/font-inspector/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "font-pairing",
+      "category": "design",
+      "route": "#/tool/font-pairing",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/font-pairing/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "glassmorphism-generator",
+      "category": "design",
+      "route": "#/tool/glassmorphism-generator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/glassmorphism-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gradient-generator",
+      "category": "design",
+      "route": "#/tool/gradient-generator",
+      "implementation": "src/v2/design.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/gradient-generator/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-converter",
+      "category": "media",
+      "route": "#/tool/audio-converter",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-converter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "audio-fade",
+      "category": "media",
+      "route": "#/tool/audio-fade",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-fade/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-inspector",
+      "category": "media",
+      "route": "#/tool/audio-inspector",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-inspector/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-joiner",
+      "category": "media",
+      "route": "#/tool/audio-joiner",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-joiner/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "audio-pitch",
+      "category": "media",
+      "route": "#/tool/audio-pitch",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-pitch/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "audio-spectrogram",
+      "category": "media",
+      "route": "#/tool/audio-spectrogram",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-spectrogram/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-speed",
+      "category": "media",
+      "route": "#/tool/audio-speed",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-speed/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-tempo",
+      "category": "media",
+      "route": "#/tool/audio-tempo",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-tempo/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "audio-trimmer",
+      "category": "media",
+      "route": "#/tool/audio-trimmer",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-trimmer/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-volume",
+      "category": "media",
+      "route": "#/tool/audio-volume",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-volume/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "audio-waveform",
+      "category": "media",
+      "route": "#/tool/audio-waveform",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/audio-waveform/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "binaural-beats",
+      "category": "media",
+      "route": "#/tool/binaural-beats",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/binaural-beats/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "dtmf-generator",
+      "category": "media",
+      "route": "#/tool/dtmf-generator",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/dtmf-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "frequency-sweep",
+      "category": "media",
+      "route": "#/tool/frequency-sweep",
+      "implementation": "src/v2/media.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/frequency-sweep/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "gif-maker-media",
+      "category": "media",
+      "route": "#/tool/gif-maker-media",
+      "implementation": "src/v2/gif.js",
+      "status": "shared",
+      "sharedWith": "gif-maker",
+      "reference": "https://jellykit.site/tools/gif-maker-media/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "batch-rename",
+      "category": "files",
+      "route": "#/tool/batch-rename",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/batch-rename/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "decrypt-file",
+      "category": "files",
+      "route": "#/tool/decrypt-file",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/decrypt-file/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "duplicate-files",
+      "category": "files",
+      "route": "#/tool/duplicate-files",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/duplicate-files/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "encrypt-file",
+      "category": "files",
+      "route": "#/tool/encrypt-file",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/encrypt-file/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "file-compare",
+      "category": "files",
+      "route": "#/tool/file-compare",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/file-compare/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "file-inspector",
+      "category": "files",
+      "route": "#/tool/file-inspector",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/file-inspector/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "file-size-analyzer",
+      "category": "files",
+      "route": "#/tool/file-size-analyzer",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/file-size-analyzer/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "file-type-detector",
+      "category": "files",
+      "route": "#/tool/file-type-detector",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/file-type-detector/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "folder-inspector",
+      "category": "files",
+      "route": "#/tool/folder-inspector",
+      "implementation": "src/v2/files.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/folder-inspector/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "bill-generator",
+      "category": "business",
+      "route": "#/tool/bill-generator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bill-generator/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "break-even-calculator",
+      "category": "business",
+      "route": "#/tool/break-even-calculator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/break-even-calculator/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "commission-calculator",
+      "category": "business",
+      "route": "#/tool/commission-calculator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/commission-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "conversion-rate",
+      "category": "business",
+      "route": "#/tool/conversion-rate",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/conversion-rate/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "cpc-calculator",
+      "category": "business",
+      "route": "#/tool/cpc-calculator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cpc-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "cpm-calculator",
+      "category": "business",
+      "route": "#/tool/cpm-calculator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cpm-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "credit-note",
+      "category": "business",
+      "route": "#/tool/credit-note",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/credit-note/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "ctr-calculator",
+      "category": "business",
+      "route": "#/tool/ctr-calculator",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/ctr-calculator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "expense-report",
+      "category": "business",
+      "route": "#/tool/expense-report",
+      "implementation": "src/v2/business.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/expense-report/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "bold-text-generator",
+      "category": "text",
+      "route": "#/tool/bold-text-generator",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bold-text-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "bubble-text",
+      "category": "text",
+      "route": "#/tool/bubble-text",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/bubble-text/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "case-converter",
+      "category": "text",
+      "route": "#/tool/case-converter",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/case-converter/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "cursive-text-generator",
+      "category": "text",
+      "route": "#/tool/cursive-text-generator",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/cursive-text-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "decrypt-text",
+      "category": "text",
+      "route": "#/tool/decrypt-text",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/decrypt-text/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "duplicate-word-finder",
+      "category": "text",
+      "route": "#/tool/duplicate-word-finder",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/duplicate-word-finder/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "encrypt-text",
+      "category": "text",
+      "route": "#/tool/encrypt-text",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/encrypt-text/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "extract-emails",
+      "category": "text",
+      "route": "#/tool/extract-emails",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-emails/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "extract-hashtags",
+      "category": "text",
+      "route": "#/tool/extract-hashtags",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-hashtags/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "extract-mentions",
+      "category": "text",
+      "route": "#/tool/extract-mentions",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-mentions/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "extract-numbers",
+      "category": "text",
+      "route": "#/tool/extract-numbers",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-numbers/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "extract-phone-numbers",
+      "category": "text",
+      "route": "#/tool/extract-phone-numbers",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-phone-numbers/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "extract-urls",
+      "category": "text",
+      "route": "#/tool/extract-urls",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/extract-urls/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "fancy-text-generator",
+      "category": "text",
+      "route": "#/tool/fancy-text-generator",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/fancy-text-generator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "fancy-to-plain-text",
+      "category": "text",
+      "route": "#/tool/fancy-to-plain-text",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/fancy-to-plain-text/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "find-replace",
+      "category": "text",
+      "route": "#/tool/find-replace",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/find-replace/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "caption-formatter",
+      "category": "social",
+      "route": "#/tool/caption-formatter",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/caption-formatter/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "hashtag-formatter",
+      "category": "social",
+      "route": "#/tool/hashtag-formatter",
+      "implementation": "src/v2/text.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/hashtag-formatter/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-analyzer",
+      "category": "data",
+      "route": "#/tool/csv-analyzer",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-analyzer/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-chart",
+      "category": "data",
+      "route": "#/tool/csv-chart",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-chart/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-cleaner",
+      "category": "data",
+      "route": "#/tool/csv-cleaner",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-cleaner/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-delimiter-converter",
+      "category": "data",
+      "route": "#/tool/csv-delimiter-converter",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-delimiter-converter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-duplicates",
+      "category": "data",
+      "route": "#/tool/csv-duplicates",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-duplicates/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-formatter",
+      "category": "data",
+      "route": "#/tool/csv-formatter",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-formatter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-merge-columns",
+      "category": "data",
+      "route": "#/tool/csv-merge-columns",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-merge-columns/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-missing",
+      "category": "data",
+      "route": "#/tool/csv-missing",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-missing/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-sort-filter",
+      "category": "data",
+      "route": "#/tool/csv-sort-filter",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-sort-filter/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-split-column",
+      "category": "data",
+      "route": "#/tool/csv-split-column",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-split-column/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-studio",
+      "category": "data",
+      "route": "#/tool/csv-studio",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-studio/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "csv-to-json",
+      "category": "data",
+      "route": "#/tool/csv-to-json",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-to-json/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-to-sql",
+      "category": "data",
+      "route": "#/tool/csv-to-sql",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-to-sql/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-to-tsv",
+      "category": "data",
+      "route": "#/tool/csv-to-tsv",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-to-tsv/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "csv-validator",
+      "category": "data",
+      "route": "#/tool/csv-validator",
+      "implementation": "src/v2/data.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/csv-validator/",
+      "referenceStatus": "page-unavailable"
+    },
+    {
+      "slug": "exif-remover",
+      "category": "security",
+      "route": "#/tool/exif-remover",
+      "implementation": "src/v2/exif.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/exif-remover/",
+      "referenceStatus": "description-reviewed"
+    },
+    {
+      "slug": "exif-viewer",
+      "category": "security",
+      "route": "#/tool/exif-viewer",
+      "implementation": "src/v2/exif.js",
+      "status": "implemented",
+      "reference": "https://jellykit.site/tools/exif-viewer/",
+      "referenceStatus": "description-reviewed"
+    }
+  ]
+}

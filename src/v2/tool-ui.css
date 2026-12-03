@@ -1,0 +1,30 @@
+.v2-workbench { --v2-control-surface: var(--surface-light, Canvas); --v2-outline: var(--border, currentColor); max-width: 880px; margin: 0 auto 3rem; padding: clamp(1rem, 4vw, 2rem); background: var(--bg-surface, Canvas); color: var(--text-primary, CanvasText); border: 2px solid var(--border, currentColor); border-radius: 16px; box-shadow: 4px 4px 0 var(--border, currentColor); }
+[data-theme="dark"] .v2-workbench { --v2-control-surface: var(--bg-hover); --v2-outline: color-mix(in srgb, var(--text-primary) 40%, var(--bg-surface)); }
+.v2-workbench fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.v2-workbench legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.v2-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .85rem; margin-bottom: 1rem; }
+.v2-field { display: grid; align-content: start; gap: .42rem; min-width: 0; font-size: .95rem; font-weight: 650; }
+.v2-field-textarea, .v2-field-file { grid-column: 1 / -1; }
+.v2-field :is(input, textarea, select) { width: 100%; min-width: 0; padding: .75rem .85rem; border: 2px solid var(--v2-outline); border-radius: 10px; font: inherit; font-weight: 400; color: inherit; background: var(--v2-control-surface); }
+.v2-field select option { background: var(--bg-surface, Canvas); color: var(--text-primary, CanvasText); }
+.v2-field :is(input, textarea, select):focus-visible { outline: 3px solid var(--accent, Highlight); outline-offset: 2px; }
+.v2-field :is(input, textarea)::placeholder { color: var(--text-muted, GrayText); }
+.v2-field textarea { resize: vertical; }
+.v2-privacy, .v2-status { margin-top: .85rem; }
+.v2-privacy { font-size: .86rem; }
+.v2-result:not([hidden]) { margin-top: 1rem; padding-top: .25rem; border-top: 1px solid var(--border, currentColor); }
+.v2-result pre { margin: .75rem 0; padding: .85rem; border-radius: 10px; background: var(--v2-control-surface); max-height: 28rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.v2-preview :is(img, canvas, audio, iframe) { max-width: 100%; }
+.v2-preview iframe { width: 100%; min-height: 13rem; border: 1px solid currentColor; }
+.v2-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nav-links details { position: relative; }
+.nav-links details summary { cursor: pointer; }
+.v2-more-nav summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; margin: -.2rem .15rem 0 0; }
+.v2-more-nav[open] summary::after { rotate: 225deg; margin-top: .2rem; }
+.v2-nav-menu { position: absolute; z-index: 5; display: grid; min-width: 10rem; padding: .5rem; border: 2px solid var(--border); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); gap: .35rem; box-shadow: 3px 3px 0 var(--border); }
+@media (max-width: 1240px) { .v2-more-nav { width: 100%; } .v2-nav-menu { position: static; margin-top: .6rem; } }
+
+
+.v2-legacy-privacy { margin: 0 auto 1rem; max-width: 880px; font-size: .9rem; }
+.v2-privacy-page :is(p, ul) { margin: .65rem 0 1.2rem; }
+.v2-privacy-page ul { padding-left: 1.4rem; }

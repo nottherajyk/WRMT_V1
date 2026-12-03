@@ -2,9 +2,16 @@
 import { inject } from '@vercel/analytics';
 import { router, navigateTo } from './router.js';
 import { renderNavbar } from './components/navbar.js';
+import { renderToolSidebar } from './components/tool-sidebar.js';
 import { renderFooter } from './components/footer.js';
 import { renderToastContainer, showToast } from './components/toast.js';
-import { tools } from './tools-data.js';
+import { categories, tools } from './tools-data.js';
+import { bindV2Tool } from './v2/tool-ui.js';
+import { escapeHtml } from './v2/fields.js';
+import './v2/tool-ui.css';
+import './components/universal-drop.css';
+import { bindUniversalDrop } from './components/universal-drop.js';
+import { activeFileInput, applyToolInput, queueToolInput, setToolFiles } from './tool-input.js';
 
 // Initialize Vercel Analytics
 inject();
@@ -31,11 +38,35 @@ function applyTheme(theme, persist = false) {
 applyTheme(getInitialTheme());
 
 
+let disposeTool = () => {};
+let disposeDrop = () => {};
+let searchDestination;
+
 function render() {
+  disposeTool();
+  disposeDrop();
+  document.body.style.overflow = '';
+  const sidebarScroll = app.querySelector('.tool-sidebar nav')?.scrollTop;
   const page = router();
-  app.innerHTML = renderNavbar() + page + renderFooter() + renderToastContainer();
+  app.innerHTML = renderNavbar() + '<div class="site-layout">' + renderToolSidebar() +
+    '<div class="site-content">' + page + renderFooter() + '</div></div>' + renderToastContainer();
+  if (sidebarScroll) app.querySelector('.tool-sidebar nav').scrollTop = sidebarScroll;
   bindNavbar();
+  const toolId = app.querySelector('[data-v2-tool]')?.dataset.v2Tool;
+  disposeTool = bindV2Tool(tools.find(tool => tool.id === toolId));
+  disposeDrop = bindUniversalDrop(navigateTo);
   window.dispatchEvent(new Event('page-rendered'));
+  const route = window.location.hash;
+  const activeId = route.startsWith('#/tool/') ? route.slice(7) : undefined;
+  if (searchDestination === route) {
+    const heading = app.querySelector('.tool-page h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
+  searchDestination = undefined;
+  void applyToolInput(activeId, app.querySelector('.tool-page'));
 }
 
 /* ── Lightbox Modal Helper ── */
@@ -98,21 +129,30 @@ document.addEventListener('click', (e) => {
 
 /* ── Search helpers ── */
 const catMeta = { image:'#d6c0a2', pdf:'#c4ae8d', audio:'#9D4EDD', social:'#b09c7a', text:'#8c7d62' };
-const catLabel = { image:'Image', pdf:'PDF', audio:'Audio', social:'Social', text:'Text' };
+const catLabel = Object.fromEntries(categories.map(category => [category.id, category.name]));
 
-function highlightMatch(text, query) {
-  if (!query) return text;
-  const idx = text.toLowerCase().indexOf(query.toLowerCase());
-  if (idx === -1) return text;
-  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + query.length) + '</mark>' + text.slice(idx + query.length);
+function searchTerms(value) {
+  return value.toLowerCase().trim().split(/[\s_-]+/).filter(Boolean);
+}
+
+function highlightMatch(text, query, terms) {
+  const lower = text.toLowerCase();
+  const match = [query, ...terms].find(term => lower.includes(term));
+  if (!match) return escapeHtml(text);
+  const start = lower.indexOf(match);
+  const end = start + match.length;
+  return escapeHtml(text.slice(0, start)) + '<mark>' + escapeHtml(text.slice(start, end)) + '</mark>' + escapeHtml(text.slice(end));
 }
 
 function renderSearchResults(query) {
   const results = document.getElementById('searchResults');
-  if (!results) return;
+  const status = document.getElementById('searchStatus');
+  if (!results || !status) return;
   const q = query.trim().toLowerCase();
+  const terms = searchTerms(q);
 
-  if (!q) {
+  if (!terms.length) {
+    status.textContent = '';
     results.innerHTML = `
       <div class="search-placeholder">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -121,17 +161,23 @@ function renderSearchResults(query) {
     return;
   }
 
-  const matched = tools.filter(t =>
-    t.name.toLowerCase().includes(q) ||
-    t.desc.toLowerCase().includes(q) ||
-    t.category.toLowerCase().includes(q)
-  );
+  function score(tool) {
+    const name = tool.name.toLowerCase();
+    if (tool.id === q) return 4;
+    if (name === q) return 3;
+    if (terms.every(term => name.includes(term))) return 2;
+    const metadata = [tool.id, name, tool.desc, tool.category, catLabel[tool.category]].join(' ').toLowerCase();
+    return terms.every(term => metadata.includes(term)) ? 1 : 0;
+  }
+  const matched = tools.map(tool => ({ tool, rank: score(tool) })).filter(({ rank }) => rank > 0)
+    .sort((a, b) => b.rank - a.rank).map(({ tool }) => tool);
+  status.textContent = matched.length === 1 ? '1 tool found' : matched.length + ' tools found';
 
   if (!matched.length) {
     results.innerHTML = `
       <div class="search-placeholder search-empty">
         <span class="empty-icon">🔍</span>
-        <p>No tools found for "<strong>${q}</strong>"</p>
+        <p>No tools found for "<strong>${escapeHtml(q)}</strong>"</p>
         <span class="empty-hint">Try "pdf", "image", or "compress"</span>
       </div>`;
     return;
@@ -141,34 +187,125 @@ function renderSearchResults(query) {
     const catClr = catMeta[t.category] || '#888';
     const catLbl = catLabel[t.category] || t.category;
     return `
-      <a class="search-result ${i === 0 ? 'active' : ''}" href="#/tool/${t.id}" data-idx="${i}">
+      <a class="search-result ${i === 0 ? 'active' : ''}" href="#/tool/${t.id}">
         <span class="sr-icon">${t.icon}</span>
         <div class="sr-text">
-          <span class="sr-name">${highlightMatch(t.name, q)}</span>
-          <span class="sr-desc">${highlightMatch(t.desc, q)}</span>
+          <span class="sr-name">${highlightMatch(t.name, q, terms)}</span>
+          <span class="sr-desc">${highlightMatch(t.desc, q, terms)}</span>
         </div>
         <span class="sr-cat" style="--cat-clr:${catClr}">${catLbl}</span>
       </a>`;
   }).join('');
 }
 
-function openSearch() {
+function bindSearch() {
+  const trigger = document.getElementById('navSearchBtn');
   const overlay = document.getElementById('searchOverlay');
   const input = document.getElementById('globalSearch');
-  if (!overlay) return;
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => input && input.focus(), 60);
-}
+  const closeButton = document.getElementById('searchCloseBtn');
+  const results = document.getElementById('searchResults');
+  let returnFocus;
+  let previousOverflow = '';
+  const isOpen = () => overlay.classList.contains('open');
 
-function closeSearch() {
-  const overlay = document.getElementById('searchOverlay');
-  const input = document.getElementById('globalSearch');
-  if (!overlay) return;
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
-  if (input) input.value = '';
-  renderSearchResults('');
+  function open() {
+    if (isOpen()) return;
+    returnFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    overlay.inert = false;
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    input.focus();
+  }
+
+  function close(restoreFocus = true) {
+    if (!isOpen()) return;
+    overlay.classList.remove('open');
+    overlay.inert = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = previousOverflow;
+    input.value = '';
+    renderSearchResults('');
+    if (restoreFocus) (returnFocus?.isConnected && returnFocus !== document.body ? returnFocus : trigger).focus();
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function openResult(link) {
+    const hash = link.hash;
+    if (hash === window.location.hash) {
+      close();
+      return;
+    }
+    searchDestination = hash;
+    close(false);
+    navigateTo(hash.slice(1));
+  }
+
+  function activate(link) {
+    results.querySelector('.active')?.classList.remove('active');
+    link.classList.add('active');
+  }
+
+  trigger.addEventListener('click', open);
+  closeButton.addEventListener('click', () => close());
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) close();
+  });
+  input.addEventListener('input', () => renderSearchResults(input.value));
+  results.addEventListener('focusin', event => {
+    const link = event.target.closest('.search-result');
+    if (link) activate(link);
+  });
+  results.addEventListener('pointerover', event => {
+    const link = event.target.closest('.search-result');
+    if (link) activate(link);
+  });
+  results.addEventListener('click', event => {
+    const link = event.target.closest('.search-result');
+    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    openResult(link);
+  });
+
+  overlay.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    const links = [...results.querySelectorAll('.search-result')];
+    const last = links.at(-1) || closeButton;
+    const target = event.target;
+    if (event.key === 'Tab') {
+      const wrapTo = event.shiftKey && target === input ? last : !event.shiftKey && target === last ? input : null;
+      if (wrapTo) {
+        event.preventDefault();
+        wrapTo.focus();
+      }
+      return;
+    }
+    if (!links.length || (target !== input && !links.includes(target))) return;
+    const current = target === input ? results.querySelector('.active') : target;
+    if (event.key === 'Enter' && target === input && current) {
+      event.preventDefault();
+      openResult(current);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const move = event.key === 'ArrowDown' ? 1 : -1;
+      const next = links[(links.indexOf(current) + move + links.length) % links.length];
+      next.focus();
+      next.scrollIntoView({ block: 'nearest' });
+    }
+  });
+
+  document.onkeydown = event => {
+    if (event.isComposing || event.defaultPrevented) return;
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (!event.repeat) isOpen() ? close() : open();
+    } else if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      close();
+    }
+  };
 }
 
 /* ── Bind everything ── */
@@ -194,89 +331,21 @@ function bindNavbar() {
     });
   });
 
-  // ── Search ──
-  const searchBtn = document.getElementById('navSearchBtn');
-  const overlay = document.getElementById('searchOverlay');
-  const input = document.getElementById('globalSearch');
-  const closeBtn = document.getElementById('searchCloseBtn');
-
-  if (searchBtn) searchBtn.addEventListener('click', openSearch);
-  if (closeBtn) closeBtn.addEventListener('click', closeSearch);
-
-  // Click backdrop to close
-  if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSearch(); });
-
-  // Live results
-  if (input) {
-    input.addEventListener('input', () => renderSearchResults(input.value));
-
-    // Keyboard navigation inside results
-    input.addEventListener('keydown', (e) => {
-      const items = document.querySelectorAll('.search-result');
-      if (!items.length) return;
-      let cur = [...items].findIndex(i => i.classList.contains('active'));
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        items[cur]?.classList.remove('active');
-        cur = (cur + 1) % items.length;
-        items[cur].classList.add('active');
-        items[cur].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[cur]?.classList.remove('active');
-        cur = (cur - 1 + items.length) % items.length;
-        items[cur].classList.add('active');
-        items[cur].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        const active = items[cur];
-        if (active) {
-          closeSearch();
-          navigateTo('/tool/' + active.href.split('/tool/')[1]);
-        }
-      }
-    });
-  }
-
-  // Ctrl+K / Cmd+K global shortcut
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-      e.preventDefault();
-      const isOpen = overlay?.classList.contains('open');
-      isOpen ? closeSearch() : openSearch();
-    }
-    if (e.key === 'Escape' && overlay?.classList.contains('open')) {
-      closeSearch();
-    }
-  });
-
-  // Click a result → navigate
-  document.getElementById('searchResults')?.addEventListener('click', (e) => {
-    const link = e.target.closest('.search-result');
-    if (link) {
-      e.preventDefault();
-      closeSearch();
-      navigateTo('/tool/' + link.href.split('/tool/')[1]);
-    }
-  });
-
-  // Hover on result → make active
-  document.getElementById('searchResults')?.addEventListener('mousemove', (e) => {
-    const link = e.target.closest('.search-result');
-    if (link) {
-      document.querySelectorAll('.search-result').forEach(r => r.classList.remove('active'));
-      link.classList.add('active');
-    }
-  });
+  bindSearch();
 
   // Hamburger
   const hamburger = document.querySelector('.hamburger');
   const navLinks = document.querySelector('.nav-links');
-  if (hamburger && navLinks) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  if (hamburger && navLinks) hamburger.addEventListener('click', () => {
+    const expanded = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(expanded));
+  });
 }
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  render();
+});
 window.addEventListener('load', () => {
   render();
   setupGlobalDragAndDrop();
@@ -320,7 +389,7 @@ function setupGlobalDragAndDrop() {
     e.preventDefault();
     if (e.dataTransfer && e.dataTransfer.types.includes('Files')) {
       dragCounter++;
-      showGlobalDragOverlay();
+      if (!document.getElementById('universal-drop')) showGlobalDragOverlay();
     }
   });
 
@@ -349,40 +418,26 @@ function setupGlobalDragAndDrop() {
   });
 }
 
-function handleDroppedFiles(files) {
-  // 1. Check if there is an active local dropzone input on the current page
-  const localInput = document.querySelector('.dropzone input[type="file"], .drop-zone input[type="file"]');
-  if (localInput) {
-    // Populate the local file input and dispatch change event
-    const dt = new DataTransfer();
-    Array.from(files).forEach(f => dt.items.add(f));
-    localInput.files = dt.files;
-    localInput.dispatchEvent(new Event('change'));
+function handleDroppedFiles(list) {
+  const files = [...list];
+  const localInput = activeFileInput();
+  if (setToolFiles(localInput, files)) {
     showToast('File loaded into active tool!', 'success');
     return;
   }
 
-  // 2. If no local dropzone is active (e.g., user is on homepage/dashboard), perform global redirect based on the first file
+  // Keep instant drop shortcuts outside the Universal Drop box.
   const file = files[0];
-  const name = file.name.toLowerCase();
-  if (['.jpg', '.jpeg', '.png', '.webp'].some(ext => name.endsWith(ext))) {
-    window.pendingDroppedFile = file;
-    navigateTo('/tool/compress-image');
-  } else if (name.endsWith('.pdf')) {
-    window.pendingDroppedFile = file;
-    navigateTo('/tool/compress-pdf');
-  } else if (name.endsWith('.docx')) {
-    window.pendingDroppedFile = file;
-    navigateTo('/tool/word-to-pdf');
-  } else if (['.mp4', '.mov', '.webm', '.mkv', '.m4v'].some(ext => name.endsWith(ext))) {
-    window.pendingDroppedFile = file;
-    navigateTo('/tool/mp4-to-mp3');
-  } else if (['.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac'].some(ext => name.endsWith(ext))) {
-    window.pendingDroppedFile = file;
-    navigateTo('/tool/mp3-to-text');
+  const rules = [
+    [/\.(jpe?g|png|webp)$/i, 'compress-image'], [/\.pdf$/i, 'compress-pdf'], [/\.docx$/i, 'word-to-pdf'],
+    [/\.(mp4|mov|webm|mkv|m4v)$/i, 'mp4-to-mp3'], [/\.(mp3|wav|m4a|ogg|flac|aac)$/i, 'mp3-to-text'],
+  ];
+  const tool = file && rules.find(([pattern]) => pattern.test(file.name))?.[1];
+  if (tool) {
+    queueToolInput(tool, { files:[file], label:file.name });
+    navigateTo('/tool/' + tool);
   } else {
-    // Show toast for unsupported file types
-    showToast('Unsupported format for instant drop. Drop a JPG, PNG, WEBP, PDF, DOCX, MP4, or MP3!', 'warning');
+    showToast('No matching tool for this drop. Open Universal Drop to try file detection.', 'warning');
   }
 }
 
@@ -426,5 +481,3 @@ document.addEventListener('click', (e) => {
     }, 250);
   }
 }, { capture: true });
-
-

@@ -1,0 +1,70 @@
+:root { --tool-rail-width: clamp(13rem, 17vw, 16rem); }
+.tool-sidebar { display: none; }
+.site-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.site-content { min-width: 0; display: flex; flex-direction: column; }
+
+@media (min-width: 1241px) {
+  .header-navbar .nav-links { display: none; }
+  .header-navbar .header-container { max-width: none; padding-inline: clamp(1.25rem, 2.1vw, 2rem); }
+  .site-layout { grid-template-columns: var(--tool-rail-width) minmax(0, 1fr); }
+  .tool-sidebar {
+    position: sticky;
+    top: var(--header-height);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--header-height));
+    width: var(--tool-rail-width);
+    padding: 1rem .85rem;
+    overflow: hidden;
+    border-right: 3px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .tool-sidebar nav {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) var(--bg-surface);
+  }
+  .tool-sidebar h2 { margin: 1.05rem .55rem .4rem; font-size: .8rem; }
+  .tool-sidebar ul { margin: 0; padding: 0; list-style: none; }
+  .tool-sidebar-link, .tool-sidebar-privacy {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 40px;
+    padding: .38rem .48rem;
+    color: var(--text-primary);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-weight: 650;
+    font-size: .86rem;
+    text-decoration: none;
+  }
+  .tool-sidebar-link:hover, .tool-sidebar-privacy:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+    border-color: var(--border);
+  }
+  .tool-sidebar .is-current, .tool-sidebar .is-current:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg-surface));
+    border-color: var(--accent);
+  }
+  .tool-sidebar a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+  .tool-sidebar-icon {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    flex-shrink: 0;
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  }
+  .tool-sidebar-icon svg { width: 16px; height: 16px; }
+  .tool-sidebar small { margin-inline-start: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tool-sidebar-privacy { flex-shrink: 0; margin-top: .45rem; }
+}

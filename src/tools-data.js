@@ -78,6 +78,14 @@ const ICON_IMAGE_TEXT    = svg('<rect x="3" y="3" width="18" height="18" rx="2"/
 const ICON_BOOK          = svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>');
 const ICON_DICE          = svg('<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="8" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>');
 
+const v2Icons = {
+    image: ICON_IMAGE_CONVERT, audio: ICON_MP4_TO_MP3, text: ICON_CAPITALIZE, social: ICON_TAGS,
+    utilities: ICON_HASH, developer: ICON_TERMINAL, design: ICON_IMAGE_TEXT, files: ICON_EXTRACT,
+    business: ICON_COUNTER, data: ICON_EXCEL, security: ICON_LOCK,
+  };
+
+  import { v2Tools, newCategories } from './v2/registry.js';
+
 export const tools = [
   // ===== IMAGE TOOLS =====
   { id:'webp-to-jpg',      name:'WEBP to JPG',           desc:'Convert WEBP Image to JPG Online.',                                      category:'image',  icon: ICON_IMAGE_CONVERT },
@@ -166,6 +174,7 @@ export const tools = [
   { id:'text-to-image',     name:'Convert Text to Image',     desc:'Convert a text to an image online.',                     category:'text', icon: ICON_IMAGE_TEXT},
   { id:'bionic-reading',    name:'Bionic Reading Converter',  desc:'Convert text to bionic reading to read faster.',         category:'text', icon: ICON_BOOK      },
   { id:'random-object',     name:'Random Object Generator',   desc:'Generate a list of random objects.',                     category:'text', icon: ICON_DICE      },
+  ...v2Tools.map(tool => ({ ...tool, icon: v2Icons[tool.category] || ICON_KEY })),
 ];
 
 // Category SVG icons
@@ -178,7 +187,8 @@ export const categories = [
   { id:'all',    name:'All Tools',   icon: svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>') },
   { id:'image',  name:'Image Tools', icon: CAT_IMAGE,  gradient:'var(--cat-image)'  },
   { id:'pdf',    name:'PDF Tools',   icon: CAT_PDF,    gradient:'var(--cat-pdf)'    },
-  { id:'audio',  name:'Audio Tools', icon: CAT_AUDIO,  gradient:'var(--cat-audio)'  },
+  { id:'audio',  name:'Audio & Media', icon: CAT_AUDIO,  gradient:'var(--cat-audio)'  },
   { id:'social', name:'Social Media',icon: CAT_SOCIAL, gradient:'var(--cat-social)' },
   { id:'text',   name:'Text & Lists',icon: CAT_TEXT,   gradient:'var(--cat-text)'   },
+  ...newCategories.map(category => ({ ...category, icon: v2Icons[category.id] })),
 ];

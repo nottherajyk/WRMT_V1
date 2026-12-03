@@ -1,4 +1,4 @@
-import { formatBytes, downloadBlob, downloadDataURL, readFileAsDataURL, setupDropZone, renderDropZone } from '../utils.js';
+import { escapeHtml, formatBytes, downloadBlob, downloadDataURL, readFileAsDataURL, setupDropZone, renderDropZone } from '../utils.js';
 import { showToast } from '../components/toast.js';
 
 export function imageToolHandler(tool) {
@@ -333,7 +333,7 @@ function setupImageTool(toolId) {
             <div class="file-info" style="margin-bottom: 0;">
               <div class="file-info-icon">📄</div>
               <div class="file-info-details">
-                <div class="file-info-name" style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${currentFile.name}</div>
+                <div class="file-info-name" style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(currentFile.name)}</div>
                 <div class="file-info-size" id="original-size-badge" style="font-weight: 700;">${formatBytes(currentFile.size)}</div>
               </div>
               <button class="file-info-remove" type="button" aria-label="Remove File">&times;</button>
@@ -357,7 +357,7 @@ function setupImageTool(toolId) {
           <div class="file-info">
             <div class="file-info-icon">📄</div>
             <div class="file-info-details">
-              <div class="file-info-name">${currentFile.name}</div>
+              <div class="file-info-name">${escapeHtml(currentFile.name)}</div>
               <div class="file-info-size">${formatBytes(currentFile.size)}</div>
             </div>
             <button class="file-info-remove" type="button" aria-label="Remove File">&times;</button>
@@ -598,7 +598,7 @@ function setupImageTool(toolId) {
               <div class="file-info">
                 <div class="file-info-icon">📄</div>
                 <div class="file-info-details">
-                  <div class="file-info-name">${file.name}</div>
+                  <div class="file-info-name">${escapeHtml(file.name)}</div>
                   <div class="file-info-size">${formatBytes(file.size)}</div>
                 </div>
               </div>`;
