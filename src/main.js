@@ -46,8 +46,11 @@ function render() {
   disposeTool();
   disposeDrop();
   document.body.style.overflow = '';
+  const sidebarScroll = app.querySelector('.tool-sidebar nav')?.scrollTop;
   const page = router();
-  app.innerHTML = renderNavbar() + renderToolSidebar() + '<div class="site-content">' + page + renderFooter() + '</div>' + renderToastContainer();
+  app.innerHTML = renderNavbar() + '<div class="site-layout">' + renderToolSidebar() +
+    '<div class="site-content">' + page + renderFooter() + '</div></div>' + renderToastContainer();
+  if (sidebarScroll) app.querySelector('.tool-sidebar nav').scrollTop = sidebarScroll;
   bindNavbar();
   const toolId = app.querySelector('[data-v2-tool]')?.dataset.v2Tool;
   disposeTool = bindV2Tool(tools.find(tool => tool.id === toolId));
@@ -339,7 +342,10 @@ function bindNavbar() {
   });
 }
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  render();
+});
 window.addEventListener('load', () => {
   render();
   setupGlobalDragAndDrop();

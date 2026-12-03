@@ -37,7 +37,16 @@
 .home-category small { margin-top: .2rem; color: var(--text-muted); }
 .home-category-arrow { font-size: 1.45rem; line-height: 1; }
 .tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.tool-card h2 { font: 700 1.14rem/1.2 Fredoka, sans-serif; margin: 0 0 .35rem; }
+.tools-category-header { max-width: 100%; margin-bottom: clamp(.9rem, 2vw, 1.5rem); }
+.tool-card h2 { font: 700 1.15rem/1.2 Fredoka, sans-serif; }
+.tool-card p { color: var(--text-muted); font-size: .92rem; }
+.tool-card-icon { display: grid; place-items: center; align-self: start; width: 2.2rem; height: 2.2rem; border-radius: 9px; background: color-mix(in srgb, var(--tool-card-accent, var(--accent)) 20%, var(--bg-surface)); }
+.tool-card-icon svg { width: 1.15rem; height: 1.15rem; }
+.image-tool { --tool-card-accent: var(--cat-image); }
+.pdf-tool { --tool-card-accent: var(--cat-pdf); }
+.audio-tool { --tool-card-accent: var(--cat-audio); }
+.social-tool { --tool-card-accent: var(--cat-social); }
+.text-tool { --tool-card-accent: var(--cat-text); }
 .category-filter { display: grid; gap: .35rem; max-width: 480px; margin: 0 0 1.35rem; }
 .category-filter label { font-weight: 650; }
 .category-filter input { background: var(--bg-surface); border: 2px solid var(--border); border-radius: 10px; padding: .62rem .8rem; min-width: 0; color: var(--text-primary); font: inherit; }
